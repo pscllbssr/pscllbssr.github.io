@@ -45,6 +45,8 @@ Gehe ich von der Grund-Hypothese aus, dass ein Boot nie bewegt wurde, reicht mir
 
 ## Fast jedes zehnte Boot in der Hauptsaison ungenutzt
 
-Am Schluss steht eine Analyse, für die ich kein Konfidenzintervall angeben muss. Jede gezählte Abfahrt habe ich von Hand auf dem Bild überprüft. Wir können so zeigen, dass knapp **10% der Boote im Beobachtungszeitraum nie bewegt** wurden, **ein Drittel** der Boote hat während der acht Wochen **nur 1-3 Mal** den Hafen verlassen.
+Am Schluss steht eine Analyse, für die ich kein Konfidenzintervall angeben muss. Dank Vibe-Coding konnte mir unzählige Stunden Arbeit sparen und trotzdem verlässlich jede Abfahrt von Hand überprüfen. 
+
+Wir können so zeigen, dass knapp **10% der Boote im Beobachtungszeitraum nie bewegt** wurden, **ein Drittel** der Boote hat während der acht Wochen **nur 1-3 Mal** den Hafen verlassen.
 
 Hier der gesamte Beitrag: <iframe width="560" height="320" src="https://www.srf.ch/play/embed?urn=urn:srf:video:f62021d9-18a1-4b80-9239-d3fc9ffe100f&subdivisions=false" allowfullscreen allow="geolocation *; autoplay; encrypted-media" noscroll></iframe>
