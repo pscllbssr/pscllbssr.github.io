@@ -148,6 +148,13 @@ declare module 'astro:content' {
   collection: "blog";
   data: InferEntrySchema<"blog">
 } & { render(): Render[".md"] };
+"gerichtsurteile-mit-ki.md": {
+	id: "gerichtsurteile-mit-ki.md";
+  slug: "gerichtsurteile-mit-ki";
+  body: string;
+  collection: "blog";
+  data: InferEntrySchema<"blog">
+} & { render(): Render[".md"] };
 "mein-newsletter-schreibt-sich-selbst.md": {
 	id: "mein-newsletter-schreibt-sich-selbst.md";
   slug: "mein-newsletter-schreibt-sich-selbst";
