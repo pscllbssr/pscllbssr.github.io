@@ -9,6 +9,7 @@ const blogCollection = defineCollection({
     author: z.string().default('Pascal Albisser'),
     tags: z.array(z.string()).optional(),
     heroImage: z.string().optional(),
+    contactBox: z.boolean().default(true),
   }),
 });
 

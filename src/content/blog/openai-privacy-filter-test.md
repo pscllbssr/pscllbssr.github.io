@@ -4,6 +4,7 @@ description: "Der OpenAI Privacy Filter getestet mit deutsprachigen Gerichtsdoku
 pubDate: 2026-06-08
 tags: ["Datenschutz", "KI", "Anonymisierung"]
 heroImage: ""
+contactBox: true
 ---
 
 Eigentlich sollte man ChatGPT & Co. nicht mit persönlichen Informationen füttern. Schon gar nicht mit Kundinnen- oder gar Patientendaten. Trotzdem möchte man nicht auf die Analysefähigkeiten moderner Sprachmodelle verzichten. Ein Dilemma, vor dem viele Unternehmen, Fachleute und auch Journalistinnen stehen.

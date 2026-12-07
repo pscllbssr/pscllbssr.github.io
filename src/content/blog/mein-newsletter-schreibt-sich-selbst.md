@@ -4,6 +4,7 @@ description: "Eine Backstage-Tour: Wie der selbstschreibende Newsletter technisc
 pubDate: 2026-01-20
 tags: ["Automatisierung", "LLM", "n8n"]
 heroImage: "/images/blog/offbeat-odyssey-workflow-light.webp"
+contactBox: true
 ---
 
 Streaming-Algorithmen zeigen mir vor allem mehr von dem, was ich schon kenne. Dabei entdecke ich eigentlich gerne auch mal etwas komplett Neues.

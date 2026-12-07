@@ -4,6 +4,7 @@ description: "Mit Vibe-Coding journalistische Werkzeuge bauen."
 pubDate: 2026-10-26
 tags: ["Vibe-Coding", "KI"]
 heroImage: "/images/blog/roi-picker.webp"
+contactBox: true
 ---
 
 Erst aus der Tiefgarage zirkeln, dann mit dem Boot über die Autobahn, durch den dichten Stadtverkehr und schliesslich einwassern. Über eine Stunde dauert es jeweils, wenn Bujar Salihu mit seinem Boot auf den Zürichsee will. Und das seit sechs Jahren. Denn: Bootsplätze auf Schweizer Seen sind ein rares Gut. Die Wartelisten sind lang, bis zu 20 Jahre wartet man teilweise auf einen Platz. 

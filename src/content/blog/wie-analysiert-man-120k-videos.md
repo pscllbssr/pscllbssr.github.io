@@ -4,6 +4,7 @@ description: "Ein Blick in den 🤖 Maschinenraum hinter unserer Tiktok-Recherch
 pubDate: 2025-12-12
 tags: ["Datenjournalismus", "LLM", "Python"]
 heroImage: "/images/blog/tiktok-automatisierung.jpeg"
+contactBox: true
 ---
 
 ## Simulation der User

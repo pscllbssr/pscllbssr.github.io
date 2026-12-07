@@ -59,6 +59,18 @@ const title = `${post.data.title} - Pascal Albisser`;
       <div class="content">
         <Content />
       </div>
+
+      {post.data.contactBox && (
+      <aside class="contact-box" aria-label="Kontakt">
+        <p>
+          Hast du noch Fragen? Dann schreib mir via
+          <a href="#" class="email-link" data-user="pscl.lbssr" data-domain="gmail.com">E-Mail</a>,
+          <a href="https://signal.me/#eu/9EZUknUpmicwTaVhNYXBi02i3g92T9BFuBx0LZAERnc3aWu8MKdGfo3agLiIqd8z" target="_blank" rel="noopener noreferrer">Signal</a> (pasc.41),
+          <a href="https://threema.id/KCYR9NKH" target="_blank" rel="noopener noreferrer">Threema</a> (KCYR9NKH)
+          oder auf <a href="https://www.linkedin.com/in/pascal-albisser" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+        </p>
+      </aside>
+      )}
     </article>
       
       <nav class="back-link bottom">
@@ -67,7 +79,29 @@ const title = `${post.data.title} - Pascal Albisser`;
     </main>
 </BaseLayout>
 
+<script>
+  const emailLink = document.querySelector('.contact-box .email-link') as HTMLAnchorElement | null;
+  if (emailLink) {
+    const user = emailLink.dataset.user;
+    const domain = emailLink.dataset.domain;
+    emailLink.href = `mailto:${user}@${domain}`;
+  }
+</script>
+
 <style>
+  .contact-box {
+    margin-top: var(--spacing-lg);
+    padding: var(--spacing-md);
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-accent);
+    border-radius: 4px;
+  }
+
+  .contact-box p {
+    margin: 0;
+  }
+
   .blog-post {
     padding: var(--spacing-xl) var(--spacing-md);
     max-width: 720px;
