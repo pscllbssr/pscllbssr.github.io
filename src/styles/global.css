@@ -207,6 +207,22 @@ article img,
   }
 }
 
+/* Figures with captions (from markdown image titles) */
+article figure,
+.content figure,
+.prose figure {
+  margin: 2rem 0;
+}
+
+article figcaption,
+.content figcaption,
+.prose figcaption {
+  font-size: 0.8rem;
+  color: var(--color-gray);
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
 /* Tables */
 .table-caption {
   font-size: 0.8rem;
