@@ -3,8 +3,11 @@ title: "Wie analysiert man 120'000 TikTok-Videos, ohne selbst wochenlang zu scro
 description: "Ein Blick in den 🤖 Maschinenraum hinter unserer Tiktok-Recherche («Der toxische Sog der Manosphere»), vom Appium-Bot bis GPT-4o-Klassifizierung."
 pubDate: 2025-12-12
 tags: ["Datenjournalismus", "LLM", "Python"]
-heroImage: "/images/blog/tiktok-automatisierung.jpeg"
+heroImage: "/images/blog/tiktok-automatisierung.webp"
 contactBox: true
+relatedStory:
+  title: "Der toxische Sog der Manosphere"
+  url: "https://www.srf.ch/news/schweiz/radikalisierung-auf-tiktok-der-toxische-sog-der-manosphere"
 ---
 
 ## Simulation der User

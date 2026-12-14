@@ -1,0 +1,5 @@
+# Alle Crawler willkommen – inkl. KI-Suchmaschinen und Assistenten.
+User-agent: *
+Allow: /
+
+Sitemap: https://pscl.lbssr.ch/sitemap.xml

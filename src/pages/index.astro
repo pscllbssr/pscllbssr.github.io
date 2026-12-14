@@ -7,12 +7,35 @@ import OwnProjects from '../components/OwnProjects.astro';
 import Blog from '../components/Blog.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
+import { SITE, AUTHOR } from '../data/site';
+import { projects } from '../data/projects';
 
-const title = 'Pascal Albisser - Datenjournalist & Full-Stack Data Developer';
-const description = 'Pascal Albisser ist Datenjournalist (SRF Data) und Full-Stack Data Developer. Portfolio mit interaktiven Datengeschichten und eigenen Projekten.';
+const title = 'Pascal Albisser – Datenjournalist (SRF Data) & Full-Stack Data Developer';
+const description = 'Pascal Albisser ist Datenjournalist (SRF Data) und Full-Stack Data Developer. Preisgekrönte Datenrecherchen, KI-gestützte Dokumentanalyse, Automatisierung und Making-ofs im Blog.';
+
+const jsonLd = [
+  {
+    '@type': 'ProfilePage',
+    '@id': `${SITE.url}/#profilepage`,
+    url: `${SITE.url}/`,
+    name: title,
+    inLanguage: SITE.lang,
+    mainEntity: { '@id': AUTHOR.id },
+    hasPart: projects.map((p) => ({
+      '@type': 'NewsArticle',
+      headline: p.title,
+      url: p.url,
+      datePublished: String(p.year),
+      description: p.description,
+      publisher: { '@type': 'Organization', name: 'SRF', url: 'https://www.srf.ch' },
+      author: { '@id': AUTHOR.id },
+      ...(p.award && { award: [p.award].flat() }),
+    })),
+  },
+];
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
   <main>
     <Hero />
     <Projects />

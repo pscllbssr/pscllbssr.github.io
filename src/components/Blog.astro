@@ -27,11 +27,12 @@ function formatDate(date: Date) {
       <ul class="blog-list">
         {sortedPosts.map((post) => (
           <li class="blog-item">
-            <span class="date text-gray">{formatDate(post.data.pubDate)}</span>
-            <a href={`/blog/${post.slug}`}>{post.data.title}</a>
+            <time class="date text-gray" datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+            <a href={`/blog/${post.slug}/`}>{post.data.title}</a>
           </li>
         ))}
       </ul>
+      <p class="all-posts"><a href="/blog/">Alle Beiträge →</a></p>
     ) : (
       <p class="coming-soon text-gray">Beiträge folgen...</p>
     )}
@@ -69,6 +70,10 @@ function formatDate(date: Date) {
     text-decoration: underline;
     text-underline-offset: 2px;
     font-size: 1rem;
+  }
+
+  .all-posts {
+    margin-top: var(--spacing-md);
   }
 
   .coming-soon {

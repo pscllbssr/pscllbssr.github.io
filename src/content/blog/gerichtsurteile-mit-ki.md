@@ -5,6 +5,9 @@ pubDate: 2026-12-07
 tags: ["Datenjournalismus", "KI"]
 heroImage: "/images/blog/llm-classifier-teaser.webp"
 contactBox: true
+relatedStory:
+  title: "169 versuchte Femizide – so brutal ist die Gewalt gegen Frauen"
+  url: "https://www.srf.ch/news/schweiz/exklusive-recherche-169-versuchte-femizide-so-brutal-ist-die-gewalt-gegen-frauen"
 ---
 
 165 Gerichtsurteile, manche weit über 100 Seiten lang, und zu jedem Urteil mehr als 260 Fragen. Normalerweise bräuchte man dafür ganze Forschungsgruppen und würde studentische Hilfskräfte wochenlang die Fragen zu den Urteilen beantworten lassen («Codieren»). Mittlerweile können dafür aber auch [grosse Sprachmodelle (LLMs) verwendet werden](https://www.pnas.org/doi/10.1073/pnas.2305016120). Dadurch wird der Prozess erheblich beschleunigt und damit auch für Journalist:innen interessant. Wir haben mit dieser Methode zuletzt [Gerichtsurteile zu versuchten Femiziden](https://www.srf.ch/news/schweiz/exklusive-recherche-169-versuchte-femizide-so-brutal-ist-die-gewalt-gegen-frauen) untersucht, um mehr über die Hintergründe der Taten und die Lebensumstände der Täter zu erfahren. **Ich zeige hier in fünf Schritten**, wie wir solche Projekte bei SRF Data angehen und welche Erfahrungen wir damit gemacht haben.

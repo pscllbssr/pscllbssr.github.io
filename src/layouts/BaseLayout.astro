@@ -1,58 +1,102 @@
 ---
 import '@fontsource-variable/public-sans';
+import { SITE, personJsonLd, absoluteUrl } from '../data/site';
 
 interface Props {
   title: string;
   description: string;
   type?: 'website' | 'article';
+  image?: string;
+  imageAlt?: string;
+  noindex?: boolean;
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  tags?: string[];
+  /** Additional JSON-LD nodes for this page (merged into the @graph). */
+  jsonLd?: Record<string, unknown>[];
 }
 
-const { title, description, type = 'website' } = Astro.props;
+const {
+  title,
+  description,
+  type = 'website',
+  image,
+  imageAlt,
+  noindex = false,
+  publishedTime,
+  modifiedTime,
+  tags = [],
+  jsonLd = [],
+} = Astro.props;
+
+const canonical = absoluteUrl(Astro.url.pathname);
+const ogImage = absoluteUrl(image || SITE.defaultImage);
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE.url}/#website`,
+      url: SITE.url,
+      name: SITE.name,
+      inLanguage: SITE.lang,
+      publisher: { '@id': `${SITE.url}/#person` },
+    },
+    personJsonLd(),
+    ...jsonLd,
+  ],
+};
 ---
 
 <!DOCTYPE html>
-<html lang="de">
+<html lang={SITE.lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Pascal Albisser" />
-    
+    <link rel="canonical" href={canonical} />
+    {noindex
+      ? <meta name="robots" content="noindex, follow" />
+      : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
+
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    
+    <meta property="og:image" content={ogImage} />
+    {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+    {type === 'article' && publishedTime && (
+      <meta property="article:published_time" content={publishedTime.toISOString()} />
+    )}
+    {type === 'article' && modifiedTime && (
+      <meta property="article:modified_time" content={modifiedTime.toISOString()} />
+    )}
+    {type === 'article' && <meta property="article:author" content={SITE.url} />}
+    {type === 'article' && tags.map((tag) => <meta property="article:tag" content={tag} />)}
+
     <!-- Twitter -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    
-    <title>{title}</title>
-    
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Feeds & machine-readable versions -->
+    <link rel="alternate" type="application/rss+xml" title={SITE.blogTitle} href="/rss.xml" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <slot name="head" />
+
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    
+
     <!-- Structured Data / Schema Markup -->
-    <script type="application/ld+json" is:inline>
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Pascal Albisser",
-        "jobTitle": "Datenjournalist & Full-Stack Data Developer",
-        "worksFor": {
-          "@type": "Organization",
-          "name": "SRF Data",
-          "url": "https://www.srf.ch/data"
-        },
-        "url": "https://pscl.lbssr.ch",
-        "sameAs": [
-          "https://www.linkedin.com/in/pascal-albisser",
-          "https://threema.id/KCYR9NKH"
-        ]
-      }
-    </script>
-    
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(graph)} />
+
    <!-- Matomo -->
   <script is:inline>
     // @ts-ignore
