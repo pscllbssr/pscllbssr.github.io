@@ -1,6 +1,6 @@
 ---
 title: "Privacy Filter: KI nutzen mit persönlichen Informationen?"
-description: "Der OpenAI Privacy Filter getestet mit deutsprachigen Gerichtsdokumenten."
+description: "Der OpenAI Privacy Filter getestet mit deutschsprachigen Gerichtsdokumenten."
 pubDate: 2026-06-08
 tags: ["Datenschutz", "KI", "Anonymisierung"]
 heroImage: ""

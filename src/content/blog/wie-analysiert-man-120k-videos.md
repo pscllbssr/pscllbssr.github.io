@@ -1,6 +1,6 @@
 ---
 title: "Wie analysiert man 120'000 TikTok-Videos, ohne selbst wochenlang zu scrollen?"
-description: "Ein Blick in den 🤖 Maschinenraum hinter unserer Tiktok-Recherche («Der toxische Sog der Manosphere»), vom Appium-Bot bis GPT-4o-Klassifizierung."
+description: "Ein Blick in den 🤖 Maschinenraum hinter unserer TikTok-Recherche («Der toxische Sog der Manosphere»), vom Appium-Bot bis GPT-4o-Klassifizierung."
 pubDate: 2025-12-12
 tags: ["Datenjournalismus", "LLM", "Python"]
 heroImage: "/images/blog/tiktok-automatisierung.webp"
@@ -15,12 +15,12 @@ Unsere fünf «jungen Männer» aus dem Experiment hatten jeweils ein eigenes �
 
 Um dem Algorithmus zusätzliche Hinweise zu geben, führten wir auf vier der fünf Konten manuelle Suchen durch, nach Fitness- («sixpack») oder Business-Themen («reich werden»).
 
-Danach lief das Scrollen automatisch 🔄: Über ein verbundenes Laptop steuerten wir die Smartphones per Skript und Cronjobs. Mit [Appium](https://appium.io/docs/en/latest/) lassen sich Gesten und Interaktionen simulieren, als würden echte Nutzer die Geräte bedienen. Gleichzeitig kann man damit auch Inhalte aus der App auslesen, wie beispielsweise die Videobeschreibungen. Der Bot konnte so auf Videos mit bestimmten Signalwörtern (z. B. « Muskelaufbau» oder «Grindset») länger verweilen und 👍 Likes verteilen, Tiktok erkannte so unser Interesse am Thema. 
+Danach lief das Scrollen automatisch 🔄: Über ein verbundenes Laptop steuerten wir die Smartphones per Skript und Cronjobs. Mit [Appium](https://appium.io/docs/en/latest/) lassen sich Gesten und Interaktionen simulieren, als würden echte Nutzer die Geräte bedienen. Gleichzeitig kann man damit auch Inhalte aus der App auslesen, wie beispielsweise die Videobeschreibungen. Der Bot konnte so auf Videos mit bestimmten Signalwörtern (z. B. « Muskelaufbau» oder «Grindset») länger verweilen und 👍 Likes verteilen, TikTok erkannte so unser Interesse am Thema. 
 
 Ein Kontroll-Account blieb unverändert: keine manuelle Suche, keine Reaktionen auf Videos.
 
 ## Daten sammeln
-Tiktok protokolliert praktisch jede Bewegung seiner Nutzer 📊. Ein Teil dieser Daten lässt sich herunterladen, unter anderem auch die «video watch history» ([Tiktok - Requesting your data](https://support.tiktok.com/en/account-and-privacy/personalized-ads-and-data/requesting-your-data)). Sie enthält Zeitstempel und IDs aller angesehenen Videos. 
+TikTok protokolliert praktisch jede Bewegung seiner Nutzer 📊. Ein Teil dieser Daten lässt sich herunterladen, unter anderem auch die «video watch history» ([TikTok - Requesting your data](https://support.tiktok.com/en/account-and-privacy/personalized-ads-and-data/requesting-your-data)). Sie enthält Zeitstempel und IDs aller angesehenen Videos. 
 
 Mit der Bibliothek [pyktok](https://github.com/dfreelon/pyktok/tree/main) lassen sich die Video-IDs um Metadaten wie Beschreibung, Views, Autor etc. erweitern und auch die Originalvideos ⬇️ herunterladen. Da Pyktok für jedes Video eine Anfrage an die TikTok-Server sendet, lohnt es sich bei ~120’000 Videos, die Anfragen zeitlich zu staffeln, um nicht als Bot erkannt und blockiert zu werden.
 
@@ -29,7 +29,7 @@ Downloads sollten zudem zeitnah erfolgen, falls Videos zwischenzeitlich gelösch
 ## Auswertung & Analyse
 Nun galt es einen Überblick über den Datenberg zu gewinnen und herauszufinden, welche Inhalte der Manosphere zugeordnet werden können - ohne selbst alle 120’000 Videos anschauen zu müssen.
 
-Mit den Video-Beschreibungen, insbesondere den enthaltenen Hashtags, kriegt man eine grobe Übersicht. Insbesondere sahen wir hier, was andere vor uns auch schon gesehen haben: Der Tiktok-Algorithmus reagiert extrem schnell auf die Signale der User (siehe beispielsweise [Inside Tiktoks highly secretive algorithm - Wall Street Journal](https://www.wsj.com/video/series/inside-tiktoks-highly-secretive-algorithm) oder [Tiktok's muscle power - NRK](https://www.nrk.no/ostfold/tiktok_s-muscle-power_-how-children-are-drawn-into-a-world-of-extreme-exercise-1.16212259)). Bald nachdem die Bots Videos mit den Signal-Wörtern länger angeschaut und geliked hatten, enthielt jeder zweite Beitrag in ihrem Feed eines dieser Wörter. 
+Mit den Video-Beschreibungen, insbesondere den enthaltenen Hashtags, kriegt man eine grobe Übersicht. Insbesondere sahen wir hier, was andere vor uns auch schon gesehen haben: Der TikTok-Algorithmus reagiert extrem schnell auf die Signale der User (siehe beispielsweise [Inside TikToks highly secretive algorithm - Wall Street Journal](https://www.wsj.com/video/series/inside-tiktoks-highly-secretive-algorithm) oder [TikTok's muscle power - NRK](https://www.nrk.no/ostfold/tiktok_s-muscle-power_-how-children-are-drawn-into-a-world-of-extreme-exercise-1.16212259)). Bald nachdem die Bots Videos mit den Signal-Wörtern länger angeschaut und geliked hatten, enthielt jeder zweite Beitrag in ihrem Feed eines dieser Wörter. 
 
 Die Manosphere umfasst viele Nischen, die zwar Antifeminismus und männliche Dominanz teilen, aber oft eigene Codes und Ausdrücke verwenden. Viele Videos haben keine oder wenig aussagekräftige Beschreibung, sodass zusätzlicher Kontext nötig ist.
 
